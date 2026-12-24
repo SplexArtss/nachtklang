@@ -1,0 +1,27 @@
+{
+  "name": "nachtklang",
+  "version": "0.1.0",
+  "description": "Rain, fire, thunder, a purring cat and a night train, computed live in the browser. No audio files, no dependencies.",
+  "keywords": ["ambient", "sound", "soundscape", "web-audio", "webaudio", "procedural", "generative", "rain", "noise", "sleep", "focus"],
+  "license": "MIT",
+  "author": "SplexArtss",
+  "homepage": "https://github.com/SplexArtss/nachtklang#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/SplexArtss/nachtklang.git" },
+  "bugs": "https://github.com/SplexArtss/nachtklang/issues",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./core": { "types": "./src/core.d.ts", "default": "./src/core.js" },
+    "./sounds/*": { "types": "./src/sound.d.ts", "default": "./src/sounds/*.js" }
+  },
+  "files": ["src"],
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node test/run.js",
+    "levels": "node scripts/levels.js",
+    "new": "node scripts/new-sound.js"
+  },
+  "devDependencies": { "playwright-core": "^1.55.0", "typescript": "^5.9.0" }
+}

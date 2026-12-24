@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nachtklang: night sounds without audio files</title>
+  <meta name="description" content="Rain, fire, thunder, a purring cat and a night train, computed live in your browser. A small JavaScript library without audio files or dependencies.">
+  <meta name="theme-color" content="#14343f">
+  <link rel="icon" href="demo/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="demo/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="demo/style.css">
+  <script type="module" src="demo/app.js"></script>
+</head>
+<body>
+  <header class="night" id="night">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1>nachtklang</h1>
+      <p>Every sound here is calculated while you listen. There is not a single audio file on this page.</p>
+      <div class="row"><button type="button" class="play" id="play">Play the night</button><a href="https://github.com/SplexArtss/nachtklang">Code on GitHub</a></div>
+    </div>
+    <p class="tip" id="tip" hidden></p>
+  </header>
+
+  <main>
+    <section class="mixer" aria-labelledby="mixer-title">
+      <div class="head">
+        <h2 id="mixer-title">Build your night</h2>
+        <p>Click things in the picture, or use the list.</p>
+      </div>
+      <div class="presets" id="presets" role="group" aria-label="Ready-made nights"></div>
+      <ul id="list"></ul>
+      <div class="tools">
+        <label for="volume">Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></label>
+        <button type="button" id="share">Copy link to this night</button>
+        <button type="button" id="save">Save 60 seconds as WAV</button>
+        <p id="said" role="status"></p>
+      </div>
+    </section>
+
+    <section class="use" aria-labelledby="use-title">
+      <div>
+        <h2 id="use-title">Put it on your page</h2>
+        <p>This is the code for the night you hear right now. Change a slider and it changes too.</p>
+        <p><code>npm install SplexArtss/nachtklang</code></p>
+        <p>No dependencies, no build step, types included. Browsers only allow sound after a click, so call <code>start()</code> from a button.</p>
+      </div>
+      <pre id="code" tabindex="0" aria-label="Code for the current mix"></pre>
+    </section>
+
+    <section class="own" aria-labelledby="own-title">
+      <div>
+        <h2 id="own-title">Invent a sound</h2>
+        <p>A sound is one small file. It describes what keeps going (<code>loop</code>) and what happens now and then (<code>events</code>). Change something and listen.</p>
+        <p>If it turns out well, send it in: <a href="https://github.com/SplexArtss/nachtklang/blob/main/CONTRIBUTING.md">how to add a sound</a>.</p>
+      </div>
+      <div>
+        <label for="editor">Your sound</label>
+        <textarea id="editor" rows="21" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="row"><button type="button" id="try">Listen</button><button type="button" id="hush">Stop</button></div>
+        <p id="result" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>MIT licence. The picture is drawn with code as well.</p></footer>
+</body>
+</html>
